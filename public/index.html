@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember &amp; Root | Specialty Coffee</title>
+<meta name="description" content="Small-batch specialty coffee and fresh pastries. Order ahead and skip the line.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* Cafe palette: latte paper, foam cards, dark-roast espresso, bean brown, caramel, crema */
+:root{--paper:#f1e3cc;--foam:#fbf4e8;--roast:#2b1710;--bean:#5a3a29;--caramel:#b3621a;--crema:#e2b173;--line:#d8c1a0}
+body{background:var(--paper);color:var(--roast);font-family:'Newsreader',serif;font-size:1.125rem;
+  /* subtle paper grain */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.head{font-family:'Bricolage Grotesque',sans-serif}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.f-roast{fill:var(--roast)}.f-bean{fill:var(--bean)}.f-foam{fill:var(--foam)}.f-crema{fill:var(--crema)}
+.rise{display:block;overflow:hidden;padding-bottom:.08em}
+.rise>span{display:block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.rise:nth-child(2)>span{animation-delay:.12s}.rise:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.wisp{fill:none;stroke:var(--caramel);stroke-width:6;stroke-linecap:round;opacity:.7;animation:wisp 3.6s ease-in-out infinite}
+.wisp:nth-child(2){animation-delay:1.2s}.wisp:nth-child(3){animation-delay:2.4s}
+@keyframes wisp{0%{opacity:0;transform:translateY(12px)}50%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
+.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise>span{transform:none}}
+</style>
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Main">
+    <a href="#top" class="head text-xl font-extrabold">Ember &amp; Root</a>
+    <div class="flex items-center gap-6 text-base">
+      <a class="hidden hover:text-[var(--caramel)] sm:inline" href="#menu">Menu</a>
+      <a class="hidden hover:text-[var(--caramel)] sm:inline" href="#about">About</a>
+      <a class="hidden hover:text-[var(--caramel)] sm:inline" href="#reviews">Reviews</a>
+      <a href="#checkout" class="head rounded-full bg-[var(--roast)] px-4 py-2 font-semibold text-[var(--paper)] transition hover:scale-105 hover:bg-[var(--bean)] active:scale-95">
+        Order <span id="count" class="ml-1 rounded-full bg-[var(--crema)] px-2 text-[var(--roast)]">0</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-24 pt-14 md:grid-cols-2 md:pt-24">
+  <div>
+    <h1 class="head text-[clamp(3.2rem,9vw,7rem)] font-extrabold leading-[.92] tracking-tight">
+      <span class="rise"><span>Roasted slow.</span></span>
+      <span class="rise"><span>Poured fast.</span></span>
+    </h1>
+    <p class="mt-8 max-w-md text-xl text-[var(--bean)]">Small-batch beans roasted every Tuesday, pulled to order. Order ahead and your cup is waiting when you walk in.</p>
+    <a href="#menu" class="head mt-10 inline-block rounded-full bg-[var(--caramel)] px-8 py-4 text-lg font-semibold text-white transition hover:-translate-y-1 hover:bg-[var(--bean)] active:translate-y-0">See the menu</a>
+  </div>
+  <div class="relative mx-auto w-full max-w-sm">
+    <svg viewBox="0 0 320 300" aria-hidden="true" class="w-full">
+      <path class="wisp" d="M130 100 C110 80 150 60 130 35"/><path class="wisp" d="M165 95 C145 72 185 52 165 22"/><path class="wisp" d="M200 100 C180 82 215 64 198 40"/>
+      <ellipse cx="160" cy="268" rx="148" ry="24" class="f-bean"/><ellipse cx="160" cy="258" rx="128" ry="17" class="f-crema"/>
+      <path d="M258 150 C308 146 308 216 250 220" fill="none" stroke="#2b1710" stroke-width="16" stroke-linecap="round"/>
+      <path d="M60 130 H260 V172 C260 228 222 262 160 262 C98 262 60 228 60 172Z" class="f-roast"/>
+      <ellipse cx="160" cy="130" rx="100" ry="22" class="f-bean"/><ellipse cx="160" cy="132" rx="86" ry="15" class="f-crema"/>
+      <ellipse cx="160" cy="134" rx="40" ry="6" class="f-foam" opacity=".7"/>
+    </svg>
+    <p class="head absolute -right-1 top-2 flex h-24 w-24 rotate-[10deg] items-center justify-center rounded-full bg-[var(--caramel)] p-3 text-center text-sm font-bold leading-tight text-white sm:-right-6">Roasted every Tuesday</p>
+  </div>
+</section>
+
+<!-- Menu -->
+<section id="menu" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
+  <h2 class="head text-4xl font-extrabold sm:text-6xl">What's brewing</h2>
+  <div id="tabs" class="mt-8 flex flex-wrap gap-3" role="tablist" aria-label="Menu categories"></div>
+  <div id="grid" class="mt-8 grid gap-5 sm:grid-cols-2" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<!-- About -->
+<section id="about" class="relative scroll-mt-20 overflow-hidden bg-[var(--roast)] px-5 py-24 text-[var(--paper)]">
+  <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border-[28px] border-[var(--bean)]/60"></div>
+  <div class="relative mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+    <h2 class="head text-4xl font-extrabold leading-tight sm:text-6xl">We know our farmers by first name.</h2>
+    <div class="space-y-5 text-xl text-[var(--paper)]/85">
+      <p>Ember &amp; Root started with one second-hand roaster and a stubborn idea: coffee should taste like the place it grew, not like the dark roast it was burned into.</p>
+      <p>We buy directly from small farms in Ethiopia, Colombia and Guatemala, roast in batches of ten kilos, and pay above fair-trade minimums. Everything in our pastry case is baked on site before we open.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+  <h2 class="head text-4xl font-extrabold sm:text-6xl">Regulars say</h2>
+  <div class="mt-10 grid gap-5 md:grid-cols-3">
+    <figure class="rounded-2xl border border-[var(--line)] bg-[var(--foam)] p-6"><blockquote>"The best flat white in the city. I order ahead so I never wait."</blockquote><figcaption class="head mt-4 font-semibold text-[var(--caramel)]">Amina K.</figcaption></figure>
+    <figure class="rounded-2xl border border-[var(--line)] bg-[var(--foam)] p-6 md:translate-y-6"><blockquote>"The cardamom bun is dangerous. The V60 is better. Come early."</blockquote><figcaption class="head mt-4 font-semibold text-[var(--caramel)]">Daniel R.</figcaption></figure>
+    <figure class="rounded-2xl border border-[var(--line)] bg-[var(--foam)] p-6"><blockquote>"They explained my coffee like a friend would. I bought a bag to take home."</blockquote><figcaption class="head mt-4 font-semibold text-[var(--caramel)]">Sofia M.</figcaption></figure>
+  </div>
+</section>
+
+<!-- Checkout -->
+<section id="checkout" class="mx-auto max-w-6xl scroll-mt-20 px-5 pb-28 pt-12">
+  <h2 class="head text-4xl font-extrabold sm:text-6xl">Your order</h2>
+  <div class="mt-10 grid gap-8 lg:grid-cols-2">
+    <div>
+      <ul id="cart" class="divide-y divide-[var(--line)]"></ul>
+      <p id="empty" class="rounded-2xl border border-dashed border-[var(--line)] p-8 text-[var(--bean)]">Your cart is empty. Add something from the menu above.</p>
+      <p class="head mt-6 flex justify-between text-2xl font-bold"><span>Total</span><span id="total">$0.00</span></p>
+    </div>
+
+    <form id="form" class="space-y-5 rounded-2xl border border-[var(--line)] bg-[var(--foam)] p-6" novalidate>
+      <label class="block"><span class="head text-sm font-semibold">Name</span>
+        <input name="name" required minlength="2" maxlength="60" autocomplete="name" class="mt-1 w-full rounded-lg border border-[var(--line)] bg-white px-4 py-3"></label>
+      <label class="block"><span class="head text-sm font-semibold">Phone</span>
+        <input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="+998 90 123 45 67" class="mt-1 w-full rounded-lg border border-[var(--line)] bg-white px-4 py-3"></label>
+      <label class="block"><span class="head text-sm font-semibold">Pickup time</span>
+        <select name="pickup" class="mt-1 w-full rounded-lg border border-[var(--line)] bg-white px-4 py-3">
+          <option value="asap">As soon as possible</option><option value="15">In 15 minutes</option><option value="30">In 30 minutes</option><option value="60">In 1 hour</option>
+        </select></label>
+      <label class="block"><span class="head text-sm font-semibold">Note (optional)</span>
+        <textarea name="note" maxlength="300" rows="2" class="mt-1 w-full rounded-lg border border-[var(--line)] bg-white px-4 py-3"></textarea></label>
+      <!-- Honeypot: hidden from people, bots fill it in -->
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px]">
+      <p id="msg" role="alert" class="min-h-[1.5rem] text-[var(--caramel)]"></p>
+      <button id="send" class="head w-full rounded-full bg-[var(--caramel)] py-4 text-lg font-semibold text-white transition hover:bg-[var(--bean)] active:scale-[.98] disabled:opacity-50">Place order</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="bg-[var(--roast)] px-5 py-10 text-center text-[var(--paper)]/75">
+  Ember &amp; Root. Open daily 7:00 to 19:00.
+</footer>
+
+<!-- data-api: leave empty when served by the same Node app; set to the backend URL if frontend is hosted separately -->
+<script src="i18n.js" defer></script>
+<script src="app.js" data-api="" defer></script>
+</body>
+</html>
