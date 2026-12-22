@@ -1,0 +1,19 @@
+{
+  "categories": [
+    { "id": "espresso", "label": "Espresso" },
+    { "id": "filter", "label": "Filter" },
+    { "id": "pastries", "label": "Pastries" }
+  ],
+  "items": [
+    { "id": "esp-single", "cat": "espresso", "name": "Single Origin Espresso", "desc": "Ethiopian Guji. Blueberry jam, dark cocoa.", "price": 350 },
+    { "id": "esp-flat", "cat": "espresso", "name": "Flat White", "desc": "Double ristretto, silky microfoam.", "price": 450 },
+    { "id": "esp-cortado", "cat": "espresso", "name": "Cortado", "desc": "Equal parts espresso and warm milk.", "price": 400 },
+    { "id": "esp-amber", "cat": "espresso", "name": "Amber Tonic", "desc": "Espresso over tonic, orange peel, ice.", "price": 520 },
+    { "id": "fil-v60", "cat": "filter", "name": "V60 Pour Over", "desc": "Rotating guest bean, brewed to order.", "price": 500 },
+    { "id": "fil-batch", "cat": "filter", "name": "Batch Brew", "desc": "Today's house filter. Refills welcome.", "price": 320 },
+    { "id": "fil-cold", "cat": "filter", "name": "Cold Brew", "desc": "18 hours steeped, served over ice.", "price": 480 },
+    { "id": "pas-croissant", "cat": "pastries", "name": "Butter Croissant", "desc": "Laminated in-house, baked at 7am.", "price": 380 },
+    { "id": "pas-cardamom", "cat": "pastries", "name": "Cardamom Bun", "desc": "Soft, sticky, pearl sugar crust.", "price": 420 },
+    { "id": "pas-brownie", "cat": "pastries", "name": "Burnt Honey Brownie", "desc": "Dense, salted, gluten free.", "price": 400 }
+  ]
+}
